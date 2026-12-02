@@ -227,8 +227,8 @@
     }
 
     .drawer-logo {
-      width: 76px;
-      height: 76px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       border: 3px solid #ffffff;
       object-fit: cover;
@@ -608,7 +608,7 @@
     .btn-accept { background: #22c55e; }
     .btn-decline { background: #ef4444; }
 
-    /* Login Overlay Modal */
+    /* Registration / Profile Creation Modal */
     #login-modal {
       position: fixed;
       inset: 0;
@@ -627,32 +627,32 @@
       width: 100%;
       max-width: 360px;
       border-radius: 24px;
-      padding: 28px 20px;
+      padding: 26px 20px;
       text-align: center;
       box-shadow: 0 15px 35px rgba(0,0,0,0.5);
     }
 
     .login-logo {
-      width: 98px;
-      height: 98px;
+      width: 94px;
+      height: 94px;
       border-radius: 50%;
       object-fit: cover;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       box-shadow: 0 4px 15px rgba(0,0,0,0.25);
       border: 3px solid var(--primary);
       background: #0b132b;
     }
 
     .login-box h2 {
-      font-size: 1.35rem;
+      font-size: 1.3rem;
       color: var(--text-dark);
       margin-bottom: 6px;
     }
 
     .login-box p {
-      font-size: 0.85rem;
+      font-size: 0.83rem;
       color: #64748b;
-      margin-bottom: 20px;
+      margin-bottom: 16px;
     }
 
     .input-field {
@@ -662,7 +662,7 @@
       border-radius: 12px;
       font-size: 1rem;
       outline: none;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       color: var(--text-dark);
     }
 
@@ -720,7 +720,7 @@
     <div class="drawer-header">
       <img class="drawer-logo app-default-logo" src="" alt="Logo" />
       <div style="width: 100%;">
-        <div class="drawer-user-info" id="current-user-display">ইউজার নাম</div>
+        <div class="drawer-user-info" id="current-user-display">নতুন প্রোফাইল</div>
         <small style="opacity: 0.85;">JOY LOCATION TRACK</small>
       </div>
     </div>
@@ -732,6 +732,9 @@
         <button class="btn-action install-highlight" id="drawer-install-btn">
           <i class="fa-solid fa-mobile-screen-button"></i> অ্যাপ্লিকেশন ইন্সটল করুন
         </button>
+        <button class="btn-action" id="reset-fresh-btn">
+          <i class="fa-solid fa-rotate-left"></i> সব ডেটা ফ্রেশ / রিসেট করুন
+        </button>
       </div>
 
       <div class="section-title">ফ্যামিলি ও কানেক্টেড মেম্বারস</div>
@@ -739,14 +742,15 @@
     </div>
   </aside>
 
-  <!-- Login Modal -->
+  <!-- Profile Creation / Registration Modal (Requires Secret Code 787648255) -->
   <div id="login-modal">
     <div class="login-box">
       <img class="login-logo app-default-logo" src="" alt="Logo" />
-      <h2>JOY LOCATION TRACK</h2>
-      <p>আপনার নাম দিয়ে প্রবেশ করে রিয়েল-টাইম লোকেশন ও কলিং শুরু করুন</p>
-      <input type="text" id="username-input" class="input-field" placeholder="আপনার নাম লিখুন..." />
-      <button class="btn-full btn-primary" id="login-submit-btn">সাইন-ইন করুন</button>
+      <h2>প্রোফাইল তৈরি করুন</h2>
+      <p>নাম এবং সিক্রেট কোড দিয়ে সেভ বাটনে ক্লিক করুন</p>
+      <input type="text" id="username-input" class="input-field" placeholder="আপনার নাম লিখুন..." autocomplete="off" />
+      <input type="password" id="secret-code-input" class="input-field" placeholder="সিক্রেট কোড লিখুন..." autocomplete="off" />
+      <button class="btn-full btn-primary" id="login-submit-btn">সেভ করুন</button>
     </div>
   </div>
 
@@ -764,14 +768,15 @@
     </div>
   </div>
 
-  <!-- Add Member Modal -->
+  <!-- Add Member Modal (Also Protected by Secret Code 787648255) -->
   <div class="modal" id="add-member-modal">
     <div class="modal-card">
       <h3 style="margin-bottom: 10px; color: var(--text-dark);">নতুন মেম্বার অ্যাড</h3>
-      <p style="font-size: 0.84rem; color: #64748b; margin-bottom: 14px;">নতুন মেম্বারের নাম যুক্ত করুন (একই নামে অন্য ফোনে লগইন করলে তার লাইভ লোকেশন দেখাবে)।</p>
-      <input type="text" id="new-member-name" class="input-field" placeholder="মেম্বারের নাম..." />
+      <p style="font-size: 0.83rem; color: #64748b; margin-bottom: 14px;">নতুন মেম্বারের নাম এবং সিক্রেট কোড দিয়ে সেভ করুন।</p>
+      <input type="text" id="new-member-name" class="input-field" placeholder="মেম্বারের নাম..." autocomplete="off" />
+      <input type="password" id="new-member-code" class="input-field" placeholder="সিক্রেট কোড লিখুন..." autocomplete="off" />
       <div class="modal-actions">
-        <button class="btn-full btn-primary" id="save-member-btn">যুক্ত করুন</button>
+        <button class="btn-full btn-primary" id="save-member-btn">সেভ করুন</button>
         <button class="btn-full btn-secondary" id="close-add-modal-btn">বাতিল</button>
       </div>
     </div>
@@ -811,6 +816,10 @@
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 
   <script>
+    // Secret Registration Passcode
+    const REQUIRED_SECRET_CODE = "787648255";
+    const FRESH_BUILD_VERSION = "v_fresh_787648255_1";
+
     // 1. Firebase Configuration Initialize
     const firebaseConfig = {
       apiKey: "AIzaSyDJmu9uD5rT5ee1jNLpMQaTVIa_-yTrPzw",
@@ -826,39 +835,32 @@
     firebase.initializeApp(firebaseConfig);
     const db = firebase.database();
 
-    // Generate High-Res Default JOY LOCATION TRACK Logo Data URL (No Broken External Links)
+    // Generate High-Res Default JOY LOCATION TRACK Logo Data URL
     function createJoyTrackLogoDataURL() {
       const c = document.createElement("canvas");
       c.width = 512;
       c.height = 512;
       const ctx = c.getContext("2d");
 
-      // Background dark navy circle
       ctx.beginPath();
       ctx.arc(256, 256, 256, 0, Math.PI * 2);
       ctx.fillStyle = "#061d3a";
       ctx.fill();
 
-      // Outer sky blue ring
       ctx.beginPath();
       ctx.arc(256, 256, 244, 0, Math.PI * 2);
       ctx.lineWidth = 18;
       ctx.strokeStyle = "#1da1f2";
       ctx.stroke();
 
-      // Inner bright disc
       ctx.beginPath();
       ctx.arc(256, 256, 206, 0, Math.PI * 2);
       ctx.fillStyle = "#e8eff7";
       ctx.fill();
 
-      // Top circular text: GPS TRACKING SOLUTIONS
       drawCircularText(ctx, "GPS TRACKING SOLUTIONS", 256, 256, 224, -Math.PI / 2, 0.085, "bold 20px Arial", "#ffffff");
-
-      // Bottom circular text: REAL-TIME | RELIABLE | FAST
       drawCircularText(ctx, "REAL-TIME | RELIABLE | FAST", 256, 256, 224, Math.PI / 2, 0.078, "bold 19px Arial", "#ffffff");
 
-      // Location Pin Icon (Top Center)
       ctx.save();
       ctx.translate(256, 118);
       ctx.beginPath();
@@ -877,7 +879,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Swoosh & Mini Plane
       ctx.beginPath();
       ctx.arc(256, 132, 64, Math.PI * 0.85, Math.PI * 2.05);
       ctx.lineWidth = 7;
@@ -897,7 +898,6 @@
       ctx.fill();
       ctx.restore();
 
-      // Main Title: JOY
       ctx.font = "900 96px Impact, Arial Black, sans-serif";
       ctx.textAlign = "center";
       ctx.textBaseline = "middle";
@@ -910,14 +910,12 @@
       ctx.strokeText("JOY", 256, 212);
       ctx.fillText("JOY", 256, 212);
 
-      // Subtitle bar: LOCATION TRACK
       ctx.fillStyle = "#07254a";
       ctx.fillRect(92, 255, 328, 36);
       ctx.font = "bold 24px Arial, sans-serif";
       ctx.fillStyle = "#ffffff";
       ctx.fillText("LOCATION TRACK", 256, 274);
 
-      // Road & Truck Illustration
       ctx.beginPath();
       ctx.moveTo(85, 420);
       ctx.quadraticCurveTo(256, 310, 427, 420);
@@ -927,29 +925,24 @@
       ctx.fillStyle = "#1e293b";
       ctx.fill();
 
-      // Truck Body
       ctx.fillStyle = "#f8fafc";
       ctx.fillRect(185, 335, 96, 56);
       ctx.strokeStyle = "#0f172a";
       ctx.lineWidth = 3;
       ctx.strokeRect(185, 335, 96, 56);
 
-      // Orange stripe on truck
       ctx.fillStyle = "#ff5722";
       ctx.fillRect(185, 368, 96, 16);
 
-      // Truck text JOY
       ctx.font = "900 22px Arial, sans-serif";
       ctx.fillStyle = "#03254c";
       ctx.fillText("JOY", 233, 355);
 
-      // Truck Cabin
       ctx.fillStyle = "#ff5722";
       ctx.fillRect(281, 348, 36, 43);
       ctx.fillStyle = "#bae6fd";
       ctx.fillRect(289, 354, 22, 16);
 
-      // Wheels
       ctx.fillStyle = "#090d16";
       ctx.beginPath();
       ctx.arc(208, 394, 13, 0, Math.PI * 2);
@@ -978,58 +971,20 @@
       ctx.restore();
     }
 
-    const LOGO_URL = createJoyTrackLogoDataURL();
+    const DEFAULT_LOGO = createJoyTrackLogoDataURL();
+    let ACTIVE_LOGO = DEFAULT_LOGO;
 
-    // Apply Default Logo to all UI Elements
-    function applyDefaultLogoEverywhere() {
+    function applyLogoEverywhere(logoSrc) {
+      ACTIVE_LOGO = logoSrc || DEFAULT_LOGO;
+      localStorage.setItem("joy_track_logo", ACTIVE_LOGO);
       document.querySelectorAll(".app-default-logo").forEach(img => {
-        img.src = LOGO_URL;
+        img.src = ACTIVE_LOGO;
       });
-      document.getElementById("apple-icon-link").href = LOGO_URL;
+      document.getElementById("apple-icon-link").href = ACTIVE_LOGO;
+      updateManifestDataURI();
     }
 
-    // Application Global States
-    let currentUser = localStorage.getItem("joy_track_user") || null;
-    let map, userMarkers = {}, watchId = null;
-    let myCurrentCoords = { lat: 22.9766, lng: 88.5596 }; // Default Nadia/Chakdaha belt fallback
-    let peerConnection = null, localStream = null, remoteAudioEl = null;
-    let activeCallId = null, callTimerInterval = null, callSeconds = 0;
-    let ringtoneAudioContext = null, ringtoneOscillator = null, ringtoneInterval = null;
-    let selectedMemberForModal = null;
-    let deferredPrompt = null;
-
-    const rtcConfig = {
-      iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
-    };
-
-    // Initialize Application
-    window.addEventListener("DOMContentLoaded", () => {
-      applyDefaultLogoEverywhere();
-      initPWA();
-      initMap();
-      setupEventListeners();
-
-      if (currentUser) {
-        document.getElementById("login-modal").style.display = "none";
-        startTrackingAndListen();
-      } else {
-        document.getElementById("login-modal").style.display = "flex";
-      }
-    });
-
-    // Speak English Greeting Announcement
-    function speakGreeting() {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const msg = new SpeechSynthesisUtterance("Welcome to Joy Location Track. Real time location tracking and calling system initialized.");
-        msg.lang = 'en-US';
-        msg.rate = 1.0;
-        window.speechSynthesis.speak(msg);
-      }
-    }
-
-    // Dynamic PWA Manifest & Service Worker Setup for 100% Installability
-    function initPWA() {
+    function updateManifestDataURI() {
       const manifest = {
         name: "JOY LOCATION TRACK",
         short_name: "JOY TRACK",
@@ -1041,16 +996,113 @@
         background_color: "#0b132b",
         theme_color: "#03254c",
         icons: [
-          { src: LOGO_URL, sizes: "192x192", type: "image/png", purpose: "any" },
-          { src: LOGO_URL, sizes: "512x512", type: "image/png", purpose: "any maskable" }
+          { src: ACTIVE_LOGO, sizes: "192x192", type: "image/png", purpose: "any" },
+          { src: ACTIVE_LOGO, sizes: "512x512", type: "image/png", purpose: "any maskable" }
         ]
       };
-      const stringManifest = JSON.stringify(manifest);
-      const blob = new Blob([stringManifest], { type: 'application/manifest+json' });
-      const manifestURL = URL.createObjectURL(blob);
-      document.getElementById('manifest-link').setAttribute('href', manifestURL);
+      const manifestDataURI = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+      document.getElementById("manifest-link").setAttribute("href", manifestDataURI);
+    }
 
-      // Register minimal Service Worker so browsers recognize PWA criteria
+    // Purge Old / Legacy Saved Users & Reset Fresh Once Per Fresh Build
+    function performFreshCleanupIfNeeded() {
+      const marker = localStorage.getItem("joy_fresh_build_marker");
+      if (marker !== FRESH_BUILD_VERSION) {
+        localStorage.removeItem("joy_track_user");
+        localStorage.setItem("joy_fresh_build_marker", FRESH_BUILD_VERSION);
+
+        // Remove stale legacy entries in Firebase users if present
+        db.ref("users").once("value", (snap) => {
+          const users = snap.val() || {};
+          Object.keys(users).forEach((key) => {
+            const u = users[key] || {};
+            if (!u.verifiedWithSecret) {
+              db.ref("users/" + key).remove();
+            }
+          });
+        });
+      }
+    }
+
+    function wipeAllDataFresh() {
+      if (!confirm("সব পুরনো ইউজার ও লোকেশন ডেটা ডিলিট করে একদম ফ্রেশ শুরু করতে চান?")) return;
+      localStorage.removeItem("joy_track_user");
+      db.ref("users").remove();
+      db.ref("calls").remove();
+      currentUser = null;
+      Object.values(userMarkers).forEach(m => map.removeLayer(m));
+      userMarkers = {};
+      document.getElementById("member-list-container").innerHTML = "";
+      document.getElementById("login-modal").style.display = "flex";
+      toggleDrawer();
+    }
+
+    function syncDefaultLogoWithFirebase() {
+      const logoRef = db.ref("appConfig/defaultLogo");
+      logoRef.once("value", (snap) => {
+        const savedLogo = snap.val();
+        if (!savedLogo) {
+          logoRef.set(DEFAULT_LOGO);
+          applyLogoEverywhere(DEFAULT_LOGO);
+        } else {
+          applyLogoEverywhere(savedLogo);
+        }
+      });
+
+      logoRef.on("value", (snap) => {
+        const updatedLogo = snap.val();
+        if (updatedLogo && updatedLogo !== ACTIVE_LOGO) {
+          applyLogoEverywhere(updatedLogo);
+          refreshAllMarkerIcons();
+        }
+      });
+    }
+
+    // Application Global States
+    let currentUser = null;
+    let map, userMarkers = {}, allUsersCache = {}, watchId = null, autoMinuteInterval = null;
+    let myCurrentCoords = { lat: null, lng: null };
+    let peerConnection = null, localStream = null, remoteAudioEl = null;
+    let activeCallId = null, callTimerInterval = null, callSeconds = 0;
+    let ringtoneAudioContext = null, ringtoneInterval = null;
+    let selectedMemberForModal = null;
+    let deferredPrompt = null;
+
+    const rtcConfig = {
+      iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+    };
+
+    // Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      applyLogoEverywhere(ACTIVE_LOGO);
+      performFreshCleanupIfNeeded();
+      initPWA();
+      syncDefaultLogoWithFirebase();
+      initMap();
+      setupEventListeners();
+
+      currentUser = localStorage.getItem("joy_track_user") || null;
+      if (currentUser) {
+        document.getElementById("login-modal").style.display = "none";
+        startTrackingAndListen();
+      } else {
+        document.getElementById("login-modal").style.display = "flex";
+      }
+    });
+
+    function speakGreeting() {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const msg = new SpeechSynthesisUtterance("Welcome to Joy Location Track. Real time location tracking and calling system initialized.");
+        msg.lang = 'en-US';
+        msg.rate = 1.0;
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    function initPWA() {
+      updateManifestDataURI();
+
       if ('serviceWorker' in navigator) {
         const swCode = `
           self.addEventListener('install', (e) => { self.skipWaiting(); });
@@ -1068,9 +1120,8 @@
       });
     }
 
-    // Leaflet Map Initialization
     function initMap() {
-      map = L.map('map', { zoomControl: false }).setView([myCurrentCoords.lat, myCurrentCoords.lng], 13);
+      map = L.map('map', { zoomControl: false }).setView([22.9766, 88.5596], 13);
       L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19,
         attribution: '© OpenStreetMap'
@@ -1078,23 +1129,25 @@
       setTimeout(() => map.invalidateSize(), 200);
     }
 
-    // Setup Event Listeners
     function setupEventListeners() {
-      document.getElementById("login-submit-btn").addEventListener("click", handleLogin);
-      document.getElementById("username-input").addEventListener("keypress", (e) => {
-        if (e.key === "Enter") handleLogin();
+      document.getElementById("login-submit-btn").addEventListener("click", handleCreateProfile);
+      document.getElementById("secret-code-input").addEventListener("keypress", (e) => {
+        if (e.key === "Enter") handleCreateProfile();
       });
 
       document.getElementById("open-drawer-btn").addEventListener("click", toggleDrawer);
       document.getElementById("drawer-overlay").addEventListener("click", toggleDrawer);
+      document.getElementById("reset-fresh-btn").addEventListener("click", wipeAllDataFresh);
 
       document.getElementById("recenter-btn").addEventListener("click", centerMyLoc);
       document.getElementById("my-gmap-btn").addEventListener("click", () => {
-        openGoogleMapsNav(myCurrentCoords.lat, myCurrentCoords.lng, currentUser || "My Location");
+        navigateWithLiveGPS(myCurrentCoords.lat, myCurrentCoords.lng, currentUser || "My Current Location");
       });
 
       document.getElementById("add-member-trigger-btn").addEventListener("click", () => {
         toggleDrawer();
+        document.getElementById("new-member-name").value = "";
+        document.getElementById("new-member-code").value = "";
         document.getElementById("add-member-modal").classList.add("active");
       });
       document.getElementById("close-add-modal-btn").addEventListener("click", () => {
@@ -1111,7 +1164,7 @@
       });
       document.getElementById("modal-nav-btn").addEventListener("click", () => {
         if (selectedMemberForModal) {
-          openGoogleMapsNav(selectedMemberForModal.lat, selectedMemberForModal.lng, selectedMemberForModal.name);
+          navigateWithLiveGPS(selectedMemberForModal.lat, selectedMemberForModal.lng, selectedMemberForModal.name, selectedMemberForModal.key);
         }
       });
 
@@ -1124,79 +1177,112 @@
       document.getElementById("install-pwa-btn").addEventListener("click", installPWA);
     }
 
-    // Handle User Login & Duplicate Name Check
-    function handleLogin() {
+    // Create Profile Only If Secret Code Matches 787648255
+    function handleCreateProfile() {
       const nameInput = document.getElementById("username-input").value.trim();
-      if (!nameInput) return alert("অনুগ্রহ করে আপনার নাম লিখুন");
+      const secretInput = document.getElementById("secret-code-input").value.trim();
 
-      const safeKey = encodeURIComponent(nameInput).replace(/\./g, '%2E');
-      db.ref("users/" + safeKey).once("value", (snapshot) => {
-        const data = snapshot.val();
-        if (data && data.activeSession && data.activeSession !== navigator.userAgent) {
-          alert("এই নামের একজন মেম্বার ইতিমধ্যেই ডাটাবেসে সক্রিয় আছে। অনুগ্রহ করে আপনার আলাদা নাম লিখুন।");
-        } else {
-          currentUser = nameInput;
-          localStorage.setItem("joy_track_user", currentUser);
-          document.getElementById("login-modal").style.display = "none";
-          startTrackingAndListen();
-          speakGreeting();
-        }
+      if (!nameInput) {
+        alert("অনুগ্রহ করে আপনার নাম লিখুন!");
+        return;
+      }
+
+      if (secretInput !== REQUIRED_SECRET_CODE) {
+        alert("সিক্রেট কোড সঠিক নয়! সঠিক কোড ছাড়া প্রোফাইল সেভ হবে না।");
+        return;
+      }
+
+      const safeKey = getUserKey(nameInput);
+      currentUser = nameInput;
+      localStorage.setItem("joy_track_user", currentUser);
+
+      db.ref("users/" + safeKey).update({
+        name: currentUser,
+        photo: ACTIVE_LOGO,
+        verifiedWithSecret: true,
+        lastUpdated: Date.now()
       });
+
+      document.getElementById("login-modal").style.display = "none";
+      startTrackingAndListen();
+      speakGreeting();
     }
 
     function getUserKey(name) {
       return encodeURIComponent(name).replace(/\./g, '%2E');
     }
 
-    // Start Live GPS Tracking & Firebase Listeners
+    // Automatic Current Location & Every 1 Minute GPS Update Engine
     function startTrackingAndListen() {
+      if (!currentUser) return;
       document.getElementById("current-user-display").innerText = currentUser;
       const myKey = getUserKey(currentUser);
 
-      const pushLocation = (lat, lng) => {
-        myCurrentCoords = { lat, lng };
-        db.ref("users/" + myKey).update({
-          name: currentUser,
-          lat: lat,
-          lng: lng,
-          lastUpdated: Date.now(),
-          photo: LOGO_URL,
-          activeSession: navigator.userAgent
-        });
-      };
-
-      if ("geolocation" in navigator) {
+      const captureAndSyncGPS = (shouldCenterMap = false) => {
+        if (!("geolocation" in navigator)) return;
         navigator.geolocation.getCurrentPosition(
           (pos) => {
-            pushLocation(pos.coords.latitude, pos.coords.longitude);
-            map.setView([pos.coords.latitude, pos.coords.longitude], 14);
-          },
-          () => pushLocation(myCurrentCoords.lat, myCurrentCoords.lng),
-          { enableHighAccuracy: true }
-        );
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            myCurrentCoords = { lat, lng };
 
+            db.ref("users/" + myKey).update({
+              name: currentUser,
+              lat: lat,
+              lng: lng,
+              lastUpdated: Date.now(),
+              photo: ACTIVE_LOGO,
+              verifiedWithSecret: true
+            });
+
+            if (shouldCenterMap && map) {
+              map.setView([lat, lng], 15);
+            }
+          },
+          (err) => console.warn("GPS auto sync error:", err),
+          { enableHighAccuracy: true, maximumAge: 10000, timeout: 20000 }
+        );
+      };
+
+      // Immediate current location fetch on launch
+      captureAndSyncGPS(true);
+
+      // Continuous GPS watch
+      if ("geolocation" in navigator && !watchId) {
         watchId = navigator.geolocation.watchPosition(
-          (pos) => pushLocation(pos.coords.latitude, pos.coords.longitude),
-          (err) => console.error("GPS Error:", err),
+          (pos) => {
+            const lat = pos.coords.latitude;
+            const lng = pos.coords.longitude;
+            myCurrentCoords = { lat, lng };
+            db.ref("users/" + myKey).update({
+              name: currentUser,
+              lat: lat,
+              lng: lng,
+              lastUpdated: Date.now(),
+              photo: ACTIVE_LOGO,
+              verifiedWithSecret: true
+            });
+          },
+          () => {},
           { enableHighAccuracy: true, maximumAge: 60000, timeout: 27000 }
         );
-
-        // Periodic 1-minute sync safeguard
-        setInterval(() => {
-          navigator.geolocation.getCurrentPosition(
-            (pos) => pushLocation(pos.coords.latitude, pos.coords.longitude),
-            () => {},
-            { enableHighAccuracy: true, maximumAge: 60000 }
-          );
-        }, 60000);
       }
 
+      // Automatic GPS Location Update Every 1 Minute (60,000 ms)
+      if (autoMinuteInterval) clearInterval(autoMinuteInterval);
+      autoMinuteInterval = setInterval(() => {
+        captureAndSyncGPS(false);
+      }, 60000);
+
+      // Listen for users updates
       db.ref("users").on("value", (snapshot) => {
         const users = snapshot.val() || {};
+        allUsersCache = users;
         updateMapMarkers(users);
         updateMemberList(users);
       });
 
+      // Listen for incoming calls
       db.ref("calls/" + myKey).on("value", (snapshot) => {
         const callData = snapshot.val();
         if (callData && callData.status === "offering" && !activeCallId) {
@@ -1207,28 +1293,42 @@
       });
     }
 
-    // Update Markers on Leaflet Map
+    function makePinIcon() {
+      const iconHtml = `<div class="custom-pin-wrapper"><img src="${ACTIVE_LOGO}" alt="Pin" /></div>`;
+      return L.divIcon({
+        html: iconHtml,
+        className: '',
+        iconSize: [48, 48],
+        iconAnchor: [24, 24]
+      });
+    }
+
+    function refreshAllMarkerIcons() {
+      Object.keys(userMarkers).forEach((key) => {
+        userMarkers[key].setIcon(makePinIcon());
+      });
+    }
+
     function updateMapMarkers(users) {
+      Object.keys(userMarkers).forEach((key) => {
+        if (!users[key]) {
+          map.removeLayer(userMarkers[key]);
+          delete userMarkers[key];
+        }
+      });
+
       Object.keys(users).forEach((key) => {
         const u = users[key];
         if (!u || typeof u.lat !== "number" || typeof u.lng !== "number") return;
 
-        const iconHtml = `<div class="custom-pin-wrapper"><img src="${LOGO_URL}" alt="${u.name}" /></div>`;
-        const customIcon = L.divIcon({
-          html: iconHtml,
-          className: '',
-          iconSize: [48, 48],
-          iconAnchor: [24, 24]
-        });
-
         if (userMarkers[key]) {
           userMarkers[key].setLatLng([u.lat, u.lng]);
         } else {
-          const marker = L.marker([u.lat, u.lng], { icon: customIcon }).addTo(map);
+          const marker = L.marker([u.lat, u.lng], { icon: makePinIcon() }).addTo(map);
           marker.bindPopup(`
             <div style="text-align:center; min-width:130px;">
               <b>${u.name}</b><br/>
-              <button onclick="openGoogleMapsNav(${u.lat}, ${u.lng}, '${u.name.replace(/'/g, "\\'")}')"
+              <button onclick="navigateWithLiveGPS(${u.lat}, ${u.lng}, '${u.name.replace(/'/g, "\\'")}', '${key}')"
                 style="margin-top:6px; padding:6px 10px; background:#0072ff; color:#fff; border:none; border-radius:6px; cursor:pointer; font-weight:600;">
                 <i class="fa-solid fa-diamond-turn-right"></i> গুগল ম্যাপস
               </button>
@@ -1239,7 +1339,6 @@
       });
     }
 
-    // Update Drawer Member List
     function updateMemberList(users) {
       const container = document.getElementById("member-list-container");
       container.innerHTML = "";
@@ -1254,7 +1353,7 @@
         card.className = "member-card";
         card.innerHTML = `
           <div class="member-info">
-            <img class="member-avatar" src="${LOGO_URL}" alt="${u.name}" />
+            <img class="member-avatar app-default-logo" src="${ACTIVE_LOGO}" alt="${u.name}" />
             <div class="member-details">
               <h4>${u.name}</h4>
               <div class="member-status"><i class="fa-solid fa-circle"></i> সক্রিয়</div>
@@ -1273,15 +1372,15 @@
 
         card.querySelector(".btn-nav").addEventListener("click", (e) => {
           e.stopPropagation();
-          openGoogleMapsNav(u.lat, u.lng, u.name);
+          navigateWithLiveGPS(u.lat, u.lng, u.name, key);
         });
 
         card.addEventListener("click", () => {
-          selectedMemberForModal = u;
-          document.getElementById("modal-avatar").src = LOGO_URL;
+          selectedMemberForModal = { ...u, key };
+          document.getElementById("modal-avatar").src = ACTIVE_LOGO;
           document.getElementById("modal-username").innerText = u.name;
-          document.getElementById("modal-status").innerText = (u.lat && u.lng)
-            ? `GPS: ${Number(u.lat).toFixed(4)}, ${Number(u.lng).toFixed(4)}`
+          document.getElementById("modal-status").innerText = (typeof u.lat === "number" && typeof u.lng === "number")
+            ? `GPS: ${u.lat.toFixed(5)}, ${u.lng.toFixed(5)}`
             : "লাইভ জিপিএস লোকেশন";
           document.getElementById("profile-modal").classList.add("active");
           toggleDrawer();
@@ -1291,37 +1390,78 @@
       });
     }
 
-    // Google Maps Navigation Trigger (Never blocks with error if coords missing)
-    function openGoogleMapsNav(lat, lng, label = "Destination") {
-      if (typeof lat === "number" && typeof lng === "number" && !isNaN(lat) && !isNaN(lng)) {
-        window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`, "_blank");
+    function navigateWithLiveGPS(lat, lng, label = "Location", userKey = null) {
+      const launchMaps = (targetLat, targetLng, originLat, originLng) => {
+        let url;
+        if (typeof targetLat === "number" && typeof targetLng === "number" && !isNaN(targetLat) && !isNaN(targetLng)) {
+          url = (typeof originLat === "number" && typeof originLng === "number")
+            ? `https://www.google.com/maps/dir/?api=1&origin=${originLat},${originLng}&destination=${targetLat},${targetLng}&travelmode=driving`
+            : `https://www.google.com/maps/dir/?api=1&destination=${targetLat},${targetLng}&travelmode=driving`;
+        } else if (typeof originLat === "number" && typeof originLng === "number") {
+          url = `https://www.google.com/maps/search/?api=1&query=${originLat},${originLng}`;
+        } else {
+          url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label)}`;
+        }
+        window.open(url, "_blank");
+      };
+
+      const latestUser = userKey && allUsersCache[userKey] ? allUsersCache[userKey] : null;
+      const destLat = (typeof lat === "number") ? lat : (latestUser && typeof latestUser.lat === "number" ? latestUser.lat : null);
+      const destLng = (typeof lng === "number") ? lng : (latestUser && typeof latestUser.lng === "number" ? latestUser.lng : null);
+
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const oLat = pos.coords.latitude;
+            const oLng = pos.coords.longitude;
+            myCurrentCoords = { lat: oLat, lng: oLng };
+            if (currentUser) {
+              db.ref("users/" + getUserKey(currentUser)).update({
+                lat: oLat,
+                lng: oLng,
+                lastUpdated: Date.now()
+              });
+            }
+            launchMaps(destLat, destLng, oLat, oLng);
+          },
+          () => {
+            launchMaps(destLat, destLng, myCurrentCoords.lat, myCurrentCoords.lng);
+          },
+          { enableHighAccuracy: true, timeout: 6000 }
+        );
       } else {
-        window.open(`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(label)}`, "_blank");
+        launchMaps(destLat, destLng, myCurrentCoords.lat, myCurrentCoords.lng);
       }
     }
 
-    // Add Member Manually (No fake coordinates)
     function handleAddMember() {
       const name = document.getElementById("new-member-name").value.trim();
-      if (!name) return alert("মেম্বারের নাম প্রবেশ করান!");
+      const code = document.getElementById("new-member-code").value.trim();
+
+      if (!name) {
+        alert("মেম্বারের নাম প্রবেশ করান!");
+        return;
+      }
+
+      if (code !== REQUIRED_SECRET_CODE) {
+        alert("সিক্রেট কোড সঠিক নয়! সঠিক কোড ছাড়া মেম্বার সেভ হবে না।");
+        return;
+      }
 
       const key = getUserKey(name);
-      db.ref("users/" + key).once("value", (snap) => {
-        if (snap.exists()) {
-          alert("এই মেম্বারটি ইতিমধ্যে লিস্টে রয়েছে!");
-        } else {
-          db.ref("users/" + key).set({
-            name: name,
-            lat: null,
-            lng: null,
-            lastUpdated: Date.now(),
-            photo: LOGO_URL
-          });
-          alert("নতুন মেম্বার যুক্ত করা হয়েছে!");
-          document.getElementById("new-member-name").value = "";
-          document.getElementById("add-member-modal").classList.remove("active");
-        }
+      db.ref("users/" + key).set({
+        name: name,
+        lat: myCurrentCoords.lat,
+        lng: myCurrentCoords.lng,
+        lastUpdated: Date.now(),
+        photo: ACTIVE_LOGO,
+        verifiedWithSecret: true
       });
+
+      alert("নতুন মেম্বার সেভ করা হয়েছে!");
+      document.getElementById("new-member-name").value = "";
+      document.getElementById("new-member-code").value = "";
+      document.getElementById("add-member-modal").classList.remove("active");
     }
 
     // --- WebRTC Real-Time Voice Calling Logic ---
@@ -1482,7 +1622,7 @@
     }
 
     function showCallScreen(name, statusText) {
-      applyDefaultLogoEverywhere();
+      applyLogoEverywhere(ACTIVE_LOGO);
       document.getElementById("call-name").innerText = name;
       document.getElementById("call-status-text").innerText = statusText;
       document.getElementById("call-screen").classList.add("active");
@@ -1560,11 +1700,19 @@
     }
 
     function centerMyLoc() {
-      const myKey = currentUser ? getUserKey(currentUser) : null;
-      if (myKey && userMarkers[myKey]) {
-        map.flyTo(userMarkers[myKey].getLatLng(), 15);
-      } else {
-        map.flyTo([myCurrentCoords.lat, myCurrentCoords.lng], 14);
+      if ("geolocation" in navigator) {
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            myCurrentCoords = { lat: pos.coords.latitude, lng: pos.coords.longitude };
+            map.flyTo([pos.coords.latitude, pos.coords.longitude], 15);
+          },
+          () => {
+            if (myCurrentCoords.lat && myCurrentCoords.lng) {
+              map.flyTo([myCurrentCoords.lat, myCurrentCoords.lng], 14);
+            }
+          },
+          { enableHighAccuracy: true }
+        );
       }
     }
 
@@ -1576,7 +1724,7 @@
           deferredPrompt = null;
         }
       } else {
-        alert("অ্যাপটি ইন্সটল করতে ব্রাউজারের উপরের ⋮ (Three Dots) মেনুতে গিয়ে 'Add to Home screen' অথবা 'Install app' অপশনে ক্লিক করুন।");
+        alert("অ্যাপটি ইন্সটল করতে ব্রাউজারের উপরের ⋮ (Three Dots) মেনুতে গিয়ে 'Add to Home screen' বা 'Install app' অপশন ব্যবহার করুন।");
       }
     }
   </script>
