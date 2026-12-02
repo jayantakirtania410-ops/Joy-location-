@@ -12,7 +12,7 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="JOY TRACK" />
   <link id="apple-icon-link" rel="apple-touch-icon" href="" />
-  <link id="manifest-link" rel="manifest" href="" />
+  <link id="manifest-link" rel="manifest" href="./manifest.json" />
 
   <!-- Font Awesome Icons & Leaflet CSS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
@@ -29,6 +29,7 @@
       --text-dark: #1c2541;
       --success: #16a34a;
       --danger: #dc2626;
+      --warning: #d97706;
     }
 
     * {
@@ -199,7 +200,7 @@
       position: fixed;
       top: 0;
       left: -100%;
-      width: min(310px, 86vw);
+      width: min(315px, 88vw);
       height: 100dvh;
       background: #ffffff;
       z-index: 2001;
@@ -217,7 +218,7 @@
     .drawer-header {
       background: linear-gradient(135deg, #03254c, #0072ff);
       color: white;
-      padding: 20px 14px;
+      padding: 18px 14px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -227,8 +228,8 @@
     }
 
     .drawer-logo {
-      width: 78px;
-      height: 78px;
+      width: 74px;
+      height: 74px;
       border-radius: 50%;
       border: 3px solid #ffffff;
       object-fit: cover;
@@ -264,7 +265,7 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .btn-action {
@@ -365,20 +366,20 @@
 
     .member-actions {
       display: flex;
-      gap: 6px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: none;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
       flex-shrink: 0;
     }
 
@@ -393,6 +394,11 @@
 
     .btn-nav {
       background: #2563eb;
+      color: white;
+    }
+
+    .btn-hist {
+      background: #f59e0b;
       color: white;
     }
 
@@ -415,13 +421,15 @@
     .modal-card {
       background: white;
       width: 100%;
-      max-width: 360px;
+      max-width: 370px;
       border-radius: 20px;
-      padding: 22px 18px;
+      padding: 20px 16px;
       text-align: center;
       box-shadow: 0 10px 30px rgba(0,0,0,0.35);
       position: relative;
       animation: popIn 0.25s ease;
+      max-height: 86dvh;
+      overflow-y: auto;
     }
 
     @keyframes popIn {
@@ -430,17 +438,17 @@
     }
 
     .modal-avatar {
-      width: 88px;
-      height: 88px;
+      width: 82px;
+      height: 82px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--primary);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       background: #0b132b;
     }
 
     .modal-title {
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       font-weight: 700;
       color: var(--text-dark);
       margin-bottom: 4px;
@@ -448,23 +456,23 @@
     }
 
     .modal-subtitle {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       color: #64748b;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
 
     .btn-full {
       width: 100%;
-      padding: 12px;
+      padding: 11px;
       border-radius: 10px;
       border: none;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
       font-weight: 600;
       display: flex;
       align-items: center;
@@ -475,7 +483,69 @@
 
     .btn-primary { background: var(--primary); color: white; }
     .btn-success { background: var(--success); color: white; }
+    .btn-warning { background: var(--warning); color: white; }
     .btn-secondary { background: #e2e8f0; color: var(--text-dark); }
+
+    /* Call History List inside Profile History Modal */
+    .history-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 12px 0;
+      text-align: left;
+    }
+
+    .history-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 10px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .history-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .history-badge {
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .badge-missed {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .badge-received {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .badge-outgoing {
+      background: #dbeafe;
+      color: #1d4ed8;
+    }
+
+    .history-time {
+      font-size: 0.74rem;
+      color: #475569;
+    }
+
+    .history-meta {
+      font-size: 0.72rem;
+      color: #64748b;
+    }
 
     /* Full-Screen Native Call UI */
     #call-screen {
@@ -489,7 +559,7 @@
       flex-direction: column;
       justify-content: space-between;
       align-items: center;
-      padding: 42px 20px 34px 20px;
+      padding: 40px 20px 34px 20px;
       color: white;
     }
 
@@ -507,8 +577,8 @@
 
     .caller-avatar-container {
       position: relative;
-      width: 118px;
-      height: 118px;
+      width: 116px;
+      height: 116px;
     }
 
     .caller-avatar {
@@ -826,8 +896,22 @@
       <div class="modal-subtitle" id="modal-status">অ্যাক্টিভ জিপিএস লোকেশন</div>
       <div class="modal-actions">
         <button class="btn-full btn-success" id="modal-call-btn"><i class="fa-solid fa-phone"></i> ভয়েস কল করুন</button>
+        <button class="btn-full btn-warning" id="modal-history-btn"><i class="fa-solid fa-clock-rotate-left"></i> কল হিস্ট্রি (২৪ ঘণ্টা)</button>
         <button class="btn-full btn-primary" id="modal-nav-btn"><i class="fa-solid fa-diamond-turn-right"></i> গুগল ম্যাপসে নেভিগেট</button>
         <button class="btn-full btn-secondary" id="modal-close-btn">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Individual Profile Call History Modal (Auto-expires after 24 hours) -->
+  <div class="modal" id="call-history-modal">
+    <div class="modal-card">
+      <img class="modal-avatar app-default-logo" src="" alt="History Avatar" />
+      <div class="modal-title" id="history-profile-title">কল হিস্ট্রি</div>
+      <div class="modal-subtitle">মিসকল, রিসিভ কল ও আউটগোয়িং কল (২৪ ঘণ্টা পর অটো ডিলিট হয়)</div>
+      <div class="history-list" id="history-list-container"></div>
+      <div class="modal-actions">
+        <button class="btn-full btn-secondary" id="close-history-modal-btn">বন্ধ করুন</button>
       </div>
     </div>
   </div>
@@ -851,10 +935,10 @@
     <div class="modal-card">
       <img class="modal-avatar app-default-logo" src="" alt="JOY TRACK" />
       <h3 style="margin-bottom: 8px; color: var(--text-dark);">অ্যাপ্লিকেশন ইন্সটল করুন</h3>
-      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 14px; line-height: 1.5;">
+      <p style="font-size: 0.85rem; color: #475569; margin-bottom: 14px; line-height: 1.55;">
         ১. ব্রাউজারের উপরের ডানদিকের <b>⋮ (Three Dots)</b> মেনুতে চাপুন।<br/>
-        ২. <b>"Add to Home screen"</b> অথবা <b>"Install app"</b> সিলেক্ট করুন।<br/>
-        ৩. <b>"Add / Install"</b> চাপলে <b>JOY LOCATION TRACK</b> লোগোসহ অ্যাপ হোম স্ক্রিনে বসে যাবে।
+        ২. <b>"Install app"</b> অথবা <b>"Add to Home screen"</b> সিলেক্ট করুন।<br/>
+        ৩. <b>"Install"</b> চাপলে <b>JOY LOCATION TRACK</b> লোগোসহ অ্যাপ হোম স্ক্রিনে ইন্সটল হয়ে যাবে।
       </p>
       <div class="modal-actions">
         <button class="btn-full btn-secondary" id="close-install-guide-btn">ঠিক আছে</button>
@@ -915,7 +999,8 @@
 
   <script>
     const REQUIRED_SECRET_CODE = "787648255";
-    const FRESH_BUILD_VERSION = "v_instant_call_787648255_3";
+    const FRESH_BUILD_VERSION = "v_instant_call_history_24h_4";
+    const TWENTY_FOUR_HOURS_MS = 24 * 60 * 60 * 1000;
 
     const firebaseConfig = {
       apiKey: "AIzaSyDJmu9uD5rT5ee1jNLpMQaTVIa_-yTrPzw",
@@ -1066,9 +1151,13 @@
       ctx.restore();
     }
 
+    // Canonical user key so "Baba", "baba", spaces or dots map reliably
+    function normalizeUserKey(name) {
+      return encodeURIComponent(String(name || "").trim().toLowerCase()).replace(/\./g, '%2E');
+    }
+
     const DEFAULT_LOGO = createJoyTrackLogoDataURL();
     let ACTIVE_LOGO = DEFAULT_LOGO;
-    let manifestBlobURL = null;
 
     function applyLogoEverywhere(logoSrc) {
       ACTIVE_LOGO = logoSrc || DEFAULT_LOGO;
@@ -1077,11 +1166,10 @@
         img.src = ACTIVE_LOGO;
       });
       document.getElementById("apple-icon-link").href = ACTIVE_LOGO;
-      updateManifestBlobURL();
+      updateManifestDataURI();
     }
 
-    function updateManifestBlobURL() {
-      if (manifestBlobURL) URL.revokeObjectURL(manifestBlobURL);
+    function updateManifestDataURI() {
       const manifest = {
         name: "JOY LOCATION TRACK",
         short_name: "JOY TRACK",
@@ -1097,9 +1185,8 @@
           { src: ACTIVE_LOGO, sizes: "512x512", type: "image/png", purpose: "any maskable" }
         ]
       };
-      const blob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
-      manifestBlobURL = URL.createObjectURL(blob);
-      document.getElementById("manifest-link").setAttribute("href", manifestBlobURL);
+      const uri = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify(manifest));
+      document.getElementById("manifest-link").setAttribute("href", uri);
     }
 
     function performFreshCleanupIfNeeded() {
@@ -1125,6 +1212,8 @@
       localStorage.removeItem("joy_track_user");
       db.ref("users").remove();
       db.ref("callSessions").remove();
+      db.ref("callInbox").remove();
+      db.ref("callHistory").remove();
       currentUser = null;
       Object.values(userMarkers).forEach(m => map.removeLayer(m));
       userMarkers = {};
@@ -1154,18 +1243,18 @@
       });
     }
 
-    // App State
+    // Global State
     let currentUser = null;
     let map, userMarkers = {}, allUsersCache = {}, watchId = null, autoMinuteInterval = null;
     let myCurrentCoords = { lat: null, lng: null };
 
-    // Real-Time WebRTC Call State
+    // Call State
     let peerConnection = null;
     let localStream = null;
     let activeSessionId = null;
     let activePeerName = null;
-    let sessionRef = null;
     let isCallerRole = false;
+    let callConnected = false;
     let addedIceCandidateIds = new Set();
     let remoteDescriptionSet = false;
     let callTimerInterval = null;
@@ -1178,6 +1267,7 @@
     let callAudioContext = null;
 
     let selectedMemberForModal = null;
+    let historyViewingProfileKey = null;
     let deferredPrompt = null;
 
     const rtcConfig = {
@@ -1194,6 +1284,10 @@
       syncDefaultLogoWithFirebase();
       initMap();
       setupEventListeners();
+      purgeExpiredHistory24h();
+
+      // Run 24-hour auto-delete check every 5 minutes
+      setInterval(purgeExpiredHistory24h, 5 * 60 * 1000);
 
       currentUser = localStorage.getItem("joy_track_user") || null;
       if (currentUser) {
@@ -1215,20 +1309,21 @@
     }
 
     function initPWA() {
-      updateManifestBlobURL();
+      updateManifestDataURI();
 
       if ('serviceWorker' in navigator) {
-        const swCode = `
-          self.addEventListener('install', (e) => { self.skipWaiting(); });
-          self.addEventListener('activate', (e) => { e.waitUntil(self.clients.claim()); });
-          self.addEventListener('fetch', (e) => {});
-        `;
-        const swBlob = new Blob([swCode], { type: 'application/javascript' });
-        const swUrl = URL.createObjectURL(swBlob);
-        navigator.serviceWorker.register(swUrl).catch(() => {});
+        navigator.serviceWorker.register("./sw.js").catch(() => {
+          const swCode = `
+            self.addEventListener("install", () => self.skipWaiting());
+            self.addEventListener("activate", () => self.clients.claim());
+            self.addEventListener("fetch", () => {});
+          `;
+          const swBlob = new Blob([swCode], { type: "application/javascript" });
+          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
+        });
       }
 
-      window.addEventListener('beforeinstallprompt', (e) => {
+      window.addEventListener("beforeinstallprompt", (e) => {
         e.preventDefault();
         deferredPrompt = e;
       });
@@ -1280,13 +1375,22 @@
         document.getElementById("profile-modal").classList.remove("active");
         if (selectedMemberForModal) initiateCall(selectedMemberForModal.name);
       });
+      document.getElementById("modal-history-btn").addEventListener("click", () => {
+        document.getElementById("profile-modal").classList.remove("active");
+        if (selectedMemberForModal) openProfileCallHistory(selectedMemberForModal.name);
+      });
       document.getElementById("modal-nav-btn").addEventListener("click", () => {
         if (selectedMemberForModal) {
           navigateWithLiveGPS(selectedMemberForModal.lat, selectedMemberForModal.lng, selectedMemberForModal.name, selectedMemberForModal.key);
         }
       });
 
-      document.getElementById("btn-call-decline").addEventListener("click", endCall);
+      document.getElementById("close-history-modal-btn").addEventListener("click", () => {
+        historyViewingProfileKey = null;
+        document.getElementById("call-history-modal").classList.remove("active");
+      });
+
+      document.getElementById("btn-call-decline").addEventListener("click", () => endCall(false));
       document.getElementById("btn-call-accept").addEventListener("click", acceptCall);
       document.getElementById("btn-mute").addEventListener("click", toggleMute);
       document.getElementById("btn-speaker").addEventListener("click", toggleSpeaker);
@@ -1322,7 +1426,7 @@
         return;
       }
 
-      const safeKey = getUserKey(nameInput);
+      const safeKey = normalizeUserKey(nameInput);
       currentUser = nameInput;
       localStorage.setItem("joy_track_user", currentUser);
 
@@ -1338,15 +1442,115 @@
       speakGreeting();
     }
 
-    function getUserKey(name) {
-      return encodeURIComponent(String(name || "")).replace(/\./g, '%2E');
+    // --- Individual Profile Call History (24 Hours Auto-Delete) ---
+    function recordCallHistory(ownerProfileName, type, peerName, durationSec = 0) {
+      if (!ownerProfileName || !peerName) return;
+      const ownerKey = normalizeUserKey(ownerProfileName);
+      const now = Date.now();
+      db.ref(`callHistory/${ownerKey}`).push({
+        type: type, // 'outgoing' | 'received' | 'missed'
+        peerName: peerName,
+        timestamp: now,
+        expiresAt: now + TWENTY_FOUR_HOURS_MS,
+        durationSec: durationSec
+      });
     }
 
-    // Automatic GPS & Real-Time Call Session Listener
+    function purgeExpiredHistory24h() {
+      const now = Date.now();
+      db.ref("callHistory").once("value", (snap) => {
+        const allHist = snap.val() || {};
+        Object.keys(allHist).forEach((ownerKey) => {
+          const items = allHist[ownerKey] || {};
+          Object.keys(items).forEach((entryId) => {
+            const item = items[entryId];
+            if (!item || !item.timestamp || (now - item.timestamp) >= TWENTY_FOUR_HOURS_MS) {
+              db.ref(`callHistory/${ownerKey}/${entryId}`).remove();
+            }
+          });
+        });
+      });
+    }
+
+    function formatHistoryDateTime(ts) {
+      const d = new Date(ts);
+      const dateStr = d.toLocaleDateString("bn-BD", { day: "2-digit", month: "short", year: "numeric" });
+      const timeStr = d.toLocaleTimeString("bn-BD", { hour: "2-digit", minute: "2-digit", second: "2-digit" });
+      return `${dateStr} • ${timeStr}`;
+    }
+
+    function openProfileCallHistory(profileName) {
+      purgeExpiredHistory24h();
+      const ownerKey = normalizeUserKey(profileName);
+      historyViewingProfileKey = ownerKey;
+      document.getElementById("history-profile-title").innerText = `${profileName} — কল হিস্ট্রি`;
+      applyLogoEverywhere(ACTIVE_LOGO);
+      document.getElementById("call-history-modal").classList.add("active");
+
+      const container = document.getElementById("history-list-container");
+      container.innerHTML = `<div style="font-size:0.82rem; color:#64748b; padding:12px;">লোড হচ্ছে...</div>`;
+
+      db.ref(`callHistory/${ownerKey}`).off();
+      db.ref(`callHistory/${ownerKey}`).on("value", (snap) => {
+        if (historyViewingProfileKey !== ownerKey) return;
+        const now = Date.now();
+        const raw = snap.val() || {};
+        const validList = [];
+
+        Object.keys(raw).forEach((id) => {
+          const item = raw[id];
+          if (!item || !item.timestamp) return;
+          if ((now - item.timestamp) >= TWENTY_FOUR_HOURS_MS) {
+            db.ref(`callHistory/${ownerKey}/${id}`).remove();
+            return;
+          }
+          validList.push(item);
+        });
+
+        validList.sort((a, b) => b.timestamp - a.timestamp);
+
+        if (validList.length === 0) {
+          container.innerHTML = `<div style="font-size:0.85rem; color:#64748b; padding:14px;">গত ২৪ ঘণ্টায় এই প্রোফাইলের কোনো কল হিস্ট্রি নেই।</div>`;
+          return;
+        }
+
+        container.innerHTML = validList.map((item) => {
+          let badgeClass = "badge-outgoing";
+          let badgeIcon = "fa-arrow-up-right-from-square";
+          let badgeText = "আউটগোয়িং কল";
+
+          if (item.type === "received") {
+            badgeClass = "badge-received";
+            badgeIcon = "fa-phone-volume";
+            badgeText = "রিসিভ কল";
+          } else if (item.type === "missed") {
+            badgeClass = "badge-missed";
+            badgeIcon = "fa-phone-missed";
+            badgeText = "মিসকল";
+          }
+
+          const mins = String(Math.floor((item.durationSec || 0) / 60)).padStart(2, '0');
+          const secs = String((item.durationSec || 0) % 60).padStart(2, '0');
+          const durText = item.type === "missed" ? "রিসিভ হয়নি" : `সময়: ${mins}:${secs}`;
+
+          return `
+            <div class="history-item">
+              <div class="history-top">
+                <span class="history-badge ${badgeClass}"><i class="fa-solid ${badgeIcon}"></i> ${badgeText}</span>
+                <span class="history-time">${formatHistoryDateTime(item.timestamp)}</span>
+              </div>
+              <div class="history-meta">কন্ট্যাক্ট: <b>${item.peerName}</b> • ${durText}</div>
+            </div>
+          `;
+        }).join("");
+      });
+    }
+
+    // Automatic GPS & Instant Call Inbox Listener
     function startTrackingAndListen() {
       if (!currentUser) return;
       document.getElementById("current-user-display").innerText = currentUser;
-      const myKey = getUserKey(currentUser);
+      const myKey = normalizeUserKey(currentUser);
 
       const captureAndSyncGPS = (shouldCenterMap = false) => {
         if (!("geolocation" in navigator)) return;
@@ -1408,32 +1612,43 @@
         updateMemberList(users);
       });
 
-      // Instant Call Session Listener for Both Directions
-      db.ref("callSessions").on("value", (snapshot) => {
-        const sessions = snapshot.val() || {};
-
-        // If currently in a call session and it was ended/deleted by the other side
-        if (activeSessionId && (!sessions[activeSessionId] || sessions[activeSessionId].status === "ended")) {
-          cleanupCallResources();
+      // Millisecond Incoming Call Listener on my direct callInbox path
+      db.ref("callInbox/" + myKey).off();
+      db.ref("callInbox/" + myKey).on("value", (snapshot) => {
+        const inbox = snapshot.val();
+        if (!inbox) {
+          if (activeSessionId && !isCallerRole) {
+            // Caller cancelled before answer
+            if (!callConnected && activePeerName) {
+              recordCallHistory(currentUser, "missed", activePeerName, 0);
+            }
+            cleanupCallResources();
+          }
           return;
         }
 
-        // Check for new incoming call directed to currentUser
-        if (!activeSessionId) {
-          Object.keys(sessions).forEach((sid) => {
-            const s = sessions[sid];
-            if (
-              s &&
-              s.status === "ringing" &&
-              getUserKey(s.callee) === myKey &&
-              getUserKey(s.caller) !== myKey
-            ) {
-              activeSessionId = sid;
-              activePeerName = s.caller;
-              isCallerRole = false;
-              showIncomingCallUI(s);
+        if (inbox.status === "ringing" && !activeSessionId && inbox.sessionId) {
+          activeSessionId = inbox.sessionId;
+          activePeerName = inbox.caller;
+          isCallerRole = false;
+          callConnected = false;
+          showIncomingCallUI(inbox);
+          watchSessionState(inbox.sessionId);
+        }
+      });
+    }
+
+    function watchSessionState(sid) {
+      db.ref("callSessions/" + sid).off();
+      db.ref("callSessions/" + sid).on("value", (snap) => {
+        const s = snap.val();
+        if (!s || s.status === "ended") {
+          if (activeSessionId === sid) {
+            if (!isCallerRole && !callConnected && activePeerName) {
+              recordCallHistory(currentUser, "missed", activePeerName, 0);
             }
-          });
+            cleanupCallResources();
+          }
         }
       });
     }
@@ -1487,7 +1702,7 @@
     function updateMemberList(users) {
       const container = document.getElementById("member-list-container");
       container.innerHTML = "";
-      const myKey = currentUser ? getUserKey(currentUser) : "";
+      const myKey = currentUser ? normalizeUserKey(currentUser) : "";
 
       Object.keys(users).forEach((key) => {
         if (key === myKey) return;
@@ -1506,6 +1721,7 @@
           </div>
           <div class="member-actions">
             <button class="icon-btn btn-call" title="কল করুন"><i class="fa-solid fa-phone"></i></button>
+            <button class="icon-btn btn-hist" title="কল হিস্ট্রি"><i class="fa-solid fa-clock-rotate-left"></i></button>
             <button class="icon-btn btn-nav" title="গুগল ম্যাপসে নেভিগেট"><i class="fa-solid fa-location-arrow"></i></button>
           </div>
         `;
@@ -1513,6 +1729,11 @@
         card.querySelector(".btn-call").addEventListener("click", (e) => {
           e.stopPropagation();
           initiateCall(u.name);
+        });
+
+        card.querySelector(".btn-hist").addEventListener("click", (e) => {
+          e.stopPropagation();
+          openProfileCallHistory(u.name);
         });
 
         card.querySelector(".btn-nav").addEventListener("click", (e) => {
@@ -1561,7 +1782,7 @@
             const oLng = pos.coords.longitude;
             myCurrentCoords = { lat: oLat, lng: oLng };
             if (currentUser) {
-              db.ref("users/" + getUserKey(currentUser)).update({
+              db.ref("users/" + normalizeUserKey(currentUser)).update({
                 lat: oLat,
                 lng: oLng,
                 lastUpdated: Date.now()
@@ -1593,7 +1814,7 @@
         return;
       }
 
-      const key = getUserKey(name);
+      const key = normalizeUserKey(name);
       db.ref("users/" + key).set({
         name: name,
         lat: myCurrentCoords.lat,
@@ -1609,7 +1830,7 @@
       document.getElementById("add-member-modal").classList.remove("active");
     }
 
-    // --- Two-Way Instant WebRTC Calling Engine ---
+    // --- Millisecond Two-Way WebRTC Calling Engine ---
     async function setupLocalMicAndPeer(sid, roleIsCaller) {
       addedIceCandidateIds = new Set();
       remoteDescriptionSet = false;
@@ -1642,7 +1863,7 @@
         audioEl.play().catch(() => {});
       };
 
-      // Listen for remote ICE candidates
+      db.ref(`callSessions/${sid}/${remoteCandPath}`).off();
       db.ref(`callSessions/${sid}/${remoteCandPath}`).on("child_added", async (snap) => {
         if (activeSessionId !== sid || !peerConnection) return;
         if (addedIceCandidateIds.has(snap.key)) return;
@@ -1668,7 +1889,7 @@
         audioGainNode.gain.value = volPct;
         src.connect(audioGainNode);
         audioGainNode.connect(callAudioContext.destination);
-        audioEl.muted = true; // Route cleanly via GainNode so slider controls volume reliably
+        audioEl.muted = true;
       } catch (e) {
         audioEl.muted = false;
       }
@@ -1692,41 +1913,62 @@
       if (!currentUser) return alert("আগে প্রোফাইল তৈরি করুন!");
       if (activeSessionId) return alert("ইতিমধ্যে একটি কল চালু আছে।");
 
+      const targetKey = normalizeUserKey(targetUserName);
       const newSessionRef = db.ref("callSessions").push();
-      activeSessionId = newSessionRef.key;
+      const sid = newSessionRef.key;
+
+      activeSessionId = sid;
       activePeerName = targetUserName;
       isCallerRole = true;
-      sessionRef = newSessionRef;
+      callConnected = false;
 
       showCallScreen(targetUserName, "রিং হচ্ছে...");
       document.getElementById("btn-call-accept").style.display = "none";
       playRingtone();
 
       try {
-        await setupLocalMicAndPeer(activeSessionId, true);
+        await setupLocalMicAndPeer(sid, true);
         const offer = await peerConnection.createOffer();
         await peerConnection.setLocalDescription(offer);
 
         await newSessionRef.set({
           caller: currentUser,
+          callerKey: normalizeUserKey(currentUser),
           callee: targetUserName,
+          calleeKey: targetKey,
           offer: { type: offer.type, sdp: offer.sdp },
+          status: "ringing",
+          createdAt: Date.now()
+        });
+
+        // Push instant incoming signal directly to target user's inbox
+        await db.ref("callInbox/" + targetKey).set({
+          sessionId: sid,
+          caller: currentUser,
+          callee: targetUserName,
           status: "ringing",
           createdAt: Date.now()
         });
 
         newSessionRef.child("answer").on("value", async (snap) => {
           const ans = snap.val();
-          if (ans && peerConnection && !remoteDescriptionSet && activeSessionId === newSessionRef.key) {
+          if (ans && peerConnection && !remoteDescriptionSet && activeSessionId === sid) {
             remoteDescriptionSet = true;
+            callConnected = true;
             stopRingtone();
             await peerConnection.setRemoteDescription(new RTCSessionDescription(ans));
             startCallTimer();
           }
         });
+
+        newSessionRef.child("status").on("value", (snap) => {
+          if (snap.val() === "ended" && activeSessionId === sid) {
+            cleanupCallResources();
+          }
+        });
       } catch (err) {
         alert("মাইক্রোফোন বা কল কানেকশনে সমস্যা হয়েছে!");
-        endCall();
+        endCall(false);
       }
     }
 
@@ -1743,8 +1985,8 @@
       if (navigator.vibrate) navigator.vibrate(0);
 
       const sid = activeSessionId;
+      const myKey = normalizeUserKey(currentUser);
       const ref = db.ref("callSessions/" + sid);
-      sessionRef = ref;
 
       document.getElementById("btn-call-accept").style.display = "none";
       document.getElementById("call-status-text").innerText = "কানেক্ট হচ্ছে...";
@@ -1769,16 +2011,42 @@
           status: "connected"
         });
 
+        await db.ref("callInbox/" + myKey).update({ status: "connected" });
+
+        callConnected = true;
         startCallTimer();
       } catch (err) {
         alert("মাইক্রোফোন পারমিশন দিন বা পুনরায় চেষ্টা করুন।");
-        endCall();
+        endCall(false);
       }
     }
 
     function endCall() {
       const sid = activeSessionId;
+      const peer = activePeerName;
+      const wasCaller = isCallerRole;
+      const wasConnected = callConnected;
+      const durationAtEnd = callSeconds;
+
+      // Record call history on relevant profiles
+      if (currentUser && peer) {
+        if (wasCaller) {
+          recordCallHistory(currentUser, "outgoing", peer, wasConnected ? durationAtEnd : 0);
+          recordCallHistory(peer, wasConnected ? "received" : "missed", currentUser, wasConnected ? durationAtEnd : 0);
+        } else {
+          recordCallHistory(currentUser, wasConnected ? "received" : "missed", peer, wasConnected ? durationAtEnd : 0);
+          recordCallHistory(peer, "outgoing", currentUser, wasConnected ? durationAtEnd : 0);
+        }
+      }
+
       cleanupCallResources();
+
+      if (currentUser) {
+        db.ref("callInbox/" + normalizeUserKey(currentUser)).remove().catch(() => {});
+      }
+      if (peer) {
+        db.ref("callInbox/" + normalizeUserKey(peer)).remove().catch(() => {});
+      }
       if (sid) {
         db.ref("callSessions/" + sid).update({ status: "ended" }).then(() => {
           db.ref("callSessions/" + sid).remove();
@@ -1794,6 +2062,7 @@
         db.ref(`callSessions/${activeSessionId}/callerCandidates`).off();
         db.ref(`callSessions/${activeSessionId}/calleeCandidates`).off();
         db.ref(`callSessions/${activeSessionId}/answer`).off();
+        db.ref(`callSessions/${activeSessionId}/status`).off();
       }
 
       if (localStream) {
@@ -1820,8 +2089,8 @@
 
       activeSessionId = null;
       activePeerName = null;
-      sessionRef = null;
       isCallerRole = false;
+      callConnected = false;
       isHeld = false;
       remoteDescriptionSet = false;
       addedIceCandidateIds.clear();
