@@ -1,0 +1,1236 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>JOY LOCATION TRACK</title>
+  
+  <!-- PWA Meta Tags -->
+  <meta name="theme-color" content="#03254C" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Joy Track" />
+  
+  <!-- Manifest Dynamic Injection -->
+  <link id="manifest-link" rel="manifest" href="" />
+
+  <!-- Font Awesome Icons & Leaflet CSS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+  <style>
+    :root {
+      --primary: #0072ff;
+      --primary-dark: #004fb9;
+      --secondary: #00c6ff;
+      --accent-orange: #ff5722;
+      --bg-dark: #0b132b;
+      --card-bg: rgba(255, 255, 255, 0.95);
+      --text-dark: #1c2541;
+      --success: #2ec4b6;
+      --danger: #e71d36;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg-dark);
+    }
+
+    #app-container {
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      width: 100vw;
+      position: relative;
+    }
+
+    /* Navbar Header */
+    header {
+      height: 60px;
+      background: linear-gradient(135deg, #03254c, #0072ff);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 16px;
+      color: white;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      z-index: 1000;
+    }
+
+    .brand-section {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid white;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .menu-btn {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 5px;
+    }
+
+    /* Map Area */
+    #map-wrapper {
+      flex: 1;
+      position: relative;
+      width: 100%;
+    }
+
+    #map {
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+
+    /* Floating Action Controls on Map */
+    .map-controls {
+      position: absolute;
+      right: 16px;
+      bottom: 24px;
+      z-index: 500;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fab-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      background: white;
+      color: var(--text-dark);
+      border: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fab-btn:active {
+      transform: scale(0.9);
+    }
+
+    .fab-btn.active {
+      background: var(--primary);
+      color: white;
+    }
+
+    /* Slide-out Drawer Menu */
+    .drawer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.5);
+      z-index: 2000;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: -320px;
+      width: 300px;
+      height: 100%;
+      background: #ffffff;
+      z-index: 2001;
+      transition: left 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 5px 0 25px rgba(0,0,0,0.3);
+    }
+
+    .drawer.open {
+      left: 0;
+    }
+
+    .drawer-header {
+      background: linear-gradient(135deg, #03254c, #0072ff);
+      color: white;
+      padding: 24px 16px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 10px;
+    }
+
+    .drawer-logo {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      border: 3px solid white;
+      object-fit: cover;
+    }
+
+    .drawer-user-info {
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .drawer-content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .section-title {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      color: #6c757d;
+      font-weight: 700;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    .action-btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .btn-action {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 10px;
+      border: none;
+      background: #f1f5f9;
+      color: var(--text-dark);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: background 0.2s;
+    }
+
+    .btn-action:hover {
+      background: #e2e8f0;
+    }
+
+    .btn-action i {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+
+    /* Member List Cards */
+    .member-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .member-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+      cursor: pointer;
+    }
+
+    .member-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .member-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--primary);
+    }
+
+    .member-details h4 {
+      font-size: 0.95rem;
+      color: var(--text-dark);
+    }
+
+    .member-status {
+      font-size: 0.75rem;
+      color: #10b981;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .member-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.1s;
+    }
+
+    .icon-btn:active {
+      transform: scale(0.9);
+    }
+
+    .btn-call {
+      background: #22c55e;
+      color: white;
+    }
+
+    .btn-nav {
+      background: #3b82f6;
+      color: white;
+    }
+
+    /* Profile Dynamic Modal */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: rgba(0,0,0,0.6);
+      z-index: 2500;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal.active {
+      display: flex;
+    }
+
+    .modal-card {
+      background: white;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 20px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      position: relative;
+      animation: popIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.8); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .modal-avatar {
+      width: 90px;
+      height: 90px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      margin-bottom: 6px;
+    }
+
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 16px;
+    }
+
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .btn-full {
+      width: 100%;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      font-size: 1rem;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-success { background: var(--success); color: white; }
+    .btn-secondary { background: #e2e8f0; color: var(--text-dark); }
+
+    /* Full-Screen Native Call UI */
+    #call-screen {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: linear-gradient(180deg, #0b132b 0%, #1c2541 100%);
+      z-index: 3000;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      align-items: center;
+      padding: 60px 24px 40px 24px;
+      color: white;
+    }
+
+    #call-screen.active {
+      display: flex;
+    }
+
+    .caller-details {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .caller-avatar-container {
+      position: relative;
+    }
+
+    .caller-avatar {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--secondary);
+      box-shadow: 0 0 30px rgba(0, 198, 255, 0.4);
+    }
+
+    .pulse-ring {
+      position: absolute;
+      top: -10px;
+      left: -10px;
+      right: -10px;
+      bottom: -10px;
+      border: 2px solid var(--secondary);
+      border-radius: 50%;
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); opacity: 0.8; }
+      50% { transform: scale(1.15); opacity: 0.3; }
+      100% { transform: scale(0.95); opacity: 0.8; }
+    }
+
+    .caller-name {
+      font-size: 1.6rem;
+      font-weight: 700;
+    }
+
+    .call-status {
+      font-size: 1rem;
+      color: #94a3b8;
+    }
+
+    .call-timer {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--success);
+      margin-top: 4px;
+    }
+
+    .call-controls-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      width: 100%;
+      max-width: 300px;
+      margin-bottom: 20px;
+    }
+
+    .call-opt-btn {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.15);
+      border: none;
+      color: white;
+      font-size: 1.3rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+
+    .call-opt-btn.active {
+      background: white;
+      color: var(--text-dark);
+    }
+
+    .call-action-btns {
+      display: flex;
+      justify-content: space-around;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .call-btn {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      border: none;
+      color: white;
+      font-size: 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+    }
+
+    .btn-accept { background: #22c55e; }
+    .btn-decline { background: #ef4444; }
+
+    /* Login Overlay Modal */
+    #login-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      background: var(--bg-dark);
+      z-index: 4000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .login-box {
+      background: white;
+      width: 100%;
+      max-width: 360px;
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+    }
+
+    .login-logo {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+
+    .login-box h2 {
+      font-size: 1.4rem;
+      color: var(--text-dark);
+      margin-bottom: 8px;
+    }
+
+    .login-box p {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 24px;
+    }
+
+    .input-field {
+      width: 100%;
+      padding: 14px 16px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-size: 1rem;
+      outline: none;
+      margin-bottom: 16px;
+      transition: border 0.2s;
+    }
+
+    .input-field:focus {
+      border-color: var(--primary);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="app-container">
+    <!-- Navbar -->
+    <header>
+      <div class="brand-section">
+        <button class="menu-btn" id="open-drawer-btn"><i class="fa-solid fa-bars"></i></button>
+        <img class="brand-logo" src="https://i.ibb.co/vzRkVqV/1000008670.png" alt="Logo" />
+        <span class="brand-title">JOY TRACK</span>
+      </div>
+      <div>
+        <button class="menu-btn" id="recenter-btn" title="আমার লোকেশন"><i class="fa-solid fa-crosshairs"></i></button>
+      </div>
+    </header>
+
+    <!-- Map View -->
+    <div id="map-wrapper">
+      <div id="map"></div>
+      <div class="map-controls">
+        <button class="fab-btn" id="install-pwa-btn" title="অ্যাপ ইন্সটল করুন" style="display:none;"><i class="fa-solid fa-download"></i></button>
+        <button class="fab-btn" id="toggle-layer-btn" title="ম্যাপ ভিউ"><i class="fa-solid fa-layer-group"></i></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Drawer Menu -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-header">
+      <img class="drawer-logo" src="https://i.ibb.co/vzRkVqV/1000008670.png" alt="Logo" />
+      <div>
+        <div class="drawer-user-info" id="current-user-display">ইউজার নাম</div>
+        <small style="opacity: 0.8;">JOY LOCATION TRACK</small>
+      </div>
+    </div>
+    <div class="drawer-content">
+      <div class="action-btn-group">
+        <button class="btn-action" id="add-member-trigger-btn">
+          <i class="fa-solid fa-user-plus"></i> নতুন মেম্বার অ্যাড করুন
+        </button>
+        <button class="btn-action" id="drawer-install-btn">
+          <i class="fa-solid fa-mobile-screen-button"></i> ফোনে ইন্সটল করুন (PWA)
+        </button>
+      </div>
+
+      <div class="section-title">ফ্যামিলি ও কানেক্টেড মেম্বারস</div>
+      <div class="member-list" id="member-list-container">
+        <!-- Dynamic Dynamic List -->
+      </div>
+    </div>
+  </aside>
+
+  <!-- Login Modal -->
+  <div id="login-modal">
+    <div class="login-box">
+      <img class="login-logo" src="https://i.ibb.co/vzRkVqV/1000008670.png" alt="Logo" />
+      <h2>স্বাগতম!</h2>
+      <p>আপনার নাম প্রবেশ করিয়ে ট্র্যাকিং ও কলিং শুরু করুন</p>
+      <input type="text" id="username-input" class="input-field" placeholder="আপনার নাম লিখুন..." />
+      <button class="btn-full btn-primary" id="login-submit-btn">সাইন-ইন করুন</button>
+    </div>
+  </div>
+
+  <!-- Member Profile Dynamic Modal -->
+  <div class="modal" id="profile-modal">
+    <div class="modal-card">
+      <img class="modal-avatar" id="modal-avatar" src="https://i.ibb.co/vzRkVqV/1000008670.png" alt="Avatar" />
+      <div class="modal-title" id="modal-username">ইউজার</div>
+      <div class="modal-subtitle" id="modal-status">অ্যাক্টিভ জিপিএস লোকেশন</div>
+      <div class="modal-actions">
+        <button class="btn-full btn-success" id="modal-call-btn"><i class="fa-solid fa-phone"></i> ভয়েস কল করুন</button>
+        <button class="btn-full btn-primary" id="modal-nav-btn"><i class="fa-solid fa-diamond-turn-right"></i> গুগল ম্যাপসে নেভিগেট</button>
+        <button class="btn-full btn-secondary" id="modal-close-btn">বন্ধ করুন</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Member Modal -->
+  <div class="modal" id="add-member-modal">
+    <div class="modal-card">
+      <h3 style="margin-bottom: 12px; color: var(--text-dark);">নতুন মেম্বার অ্যাড</h3>
+      <p style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px;">অন্য কারো ফোনেই একই নাম দিয়ে প্রবেশ করতে বলুন অথবা লিংক শেয়ার করুন।</p>
+      <input type="text" id="new-member-name" class="input-field" placeholder="মেম্বারের নাম..." />
+      <div class="modal-actions">
+        <button class="btn-full btn-primary" id="save-member-btn">যুক্ত করুন</button>
+        <button class="btn-full btn-secondary" id="close-add-modal-btn">বাতিল</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full Screen Phone Call Interface -->
+  <div id="call-screen">
+    <div class="caller-details">
+      <div class="caller-avatar-container">
+        <div class="pulse-ring"></div>
+        <img class="caller-avatar" id="call-avatar" src="https://i.ibb.co/vzRkVqV/1000008670.png" alt="Caller Logo" />
+      </div>
+      <div class="caller-name" id="call-name">ইউজার নাম</div>
+      <div class="call-status" id="call-status-text">Calling...</div>
+      <div class="call-timer" id="call-timer-text" style="display:none;">00:00</div>
+    </div>
+
+    <div class="call-controls-grid" id="in-call-controls" style="display:none;">
+      <button class="call-opt-btn" id="btn-mute"><i class="fa-solid fa-microphone-slash"></i></button>
+      <button class="call-opt-btn" id="btn-speaker"><i class="fa-solid fa-volume-high"></i></button>
+      <button class="call-opt-btn" id="btn-hold"><i class="fa-solid fa-pause"></i></button>
+    </div>
+
+    <div class="call-action-btns">
+      <button class="call-btn btn-accept" id="btn-call-accept" style="display:none;" title="রিসিভ করুন">
+        <i class="fa-solid fa-phone"></i>
+      </button>
+      <button class="call-btn btn-decline" id="btn-call-decline" title="কেটে দিন">
+        <i class="fa-solid fa-phone-slash"></i>
+      </button>
+    </div>
+  </div>
+
+  <!-- Firebase App SDK (Compat Versional Loads) -->
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.1/firebase-database-compat.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // 1. Firebase Configuration Initialize
+    const firebaseConfig = {
+      apiKey: "AIzaSyDJmu9uD5rT5ee1jNLpMQaTVIa_-yTrPzw",
+      authDomain: "public-service-11054.firebaseapp.com",
+      databaseURL: "https://public-service-11054-default-rtdb.firebaseio.com",
+      projectId: "public-service-11054",
+      storageBucket: "public-service-11054.firebasestorage.app",
+      messagingSenderId: "639313474404",
+      appId: "1:639313474404:web:9ac4645e521021c044c071",
+      measurementId: "G-ZMCRHQ4VC3"
+    };
+
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.database();
+
+    // Default Logo Asset URL
+    const LOGO_URL = "https://i.ibb.co/vzRkVqV/1000008670.png";
+
+    // Application Global States
+    let currentUser = localStorage.getItem("joy_track_user") || null;
+    let map, userMarkers = {}, watchId = null;
+    let peerConnection = null, localStream = null;
+    let activeCallId = null, callTimerInterval = null, callSeconds = 0;
+    let ringtoneAudioContext = null, ringtoneOscillator = null;
+    let selectedMemberForModal = null;
+    let deferredPrompt = null;
+
+    // WebRTC Peer Configuration (STUN Servers)
+    const rtcConfig = {
+      iceServers: [{ urls: "stun:stun.l.google.com:19302" }]
+    };
+
+    // Initialize Application
+    window.addEventListener("DOMContentLoaded", () => {
+      initPWA();
+      initMap();
+      
+      if (currentUser) {
+        document.getElementById("login-modal").style.display = "none";
+        startTrackingAndListen();
+      } else {
+        document.getElementById("login-modal").style.display = "flex";
+      }
+
+      setupEventListeners();
+    });
+
+    // Speak English Greeting Announcement
+    function speakGreeting() {
+      if ('speechSynthesis' in window) {
+        const msg = new SpeechSynthesisUtterance("Welcome to Joy Location Track. Real time location tracking and calling system initialized.");
+        msg.lang = 'en-US';
+        msg.rate = 1.0;
+        window.speechSynthesis.speak(msg);
+      }
+    }
+
+    // Dynamic PWA Manifest Setup
+    function initPWA() {
+      const manifest = {
+        name: "JOY LOCATION TRACK",
+        short_name: "Joy Track",
+        start_url: "./",
+        display: "standalone",
+        background_color: "#0b132b",
+        theme_color: "#03254c",
+        icons: [{ src: LOGO_URL, sizes: "512x512", type: "image/png" }]
+      };
+      const stringManifest = JSON.stringify(manifest);
+      const blob = new Blob([stringManifest], {type: 'application/json'});
+      const manifestURL = URL.createObjectURL(blob);
+      document.getElementById('manifest-link').setAttribute('href', manifestURL);
+
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        deferredPrompt = e;
+        document.getElementById('install-pwa-btn').style.display = 'flex';
+      });
+    }
+
+    // Leaflet Map Initialization
+    function initMap() {
+      map = L.map('map', { zoomControl: false }).setView([22.5726, 88.3639], 12); // Default Kolkata
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '© OpenStreetMap'
+      }).addTo(map);
+    }
+
+    // Setup Event Listeners
+    function setupEventListeners() {
+      // Login
+      document.getElementById("login-submit-btn").addEventListener("click", handleLogin);
+
+      // Drawer Controls
+      document.getElementById("open-drawer-btn").addEventListener("click", toggleDrawer);
+      document.getElementById("drawer-overlay").addEventListener("click", toggleDrawer);
+
+      // Map Controls
+      document.getElementById("recenter-btn").addEventListener("click", centerMyLoc);
+
+      // Add Member Modal
+      document.getElementById("add-member-trigger-btn").addEventListener("click", () => {
+        toggleDrawer();
+        document.getElementById("add-member-modal").classList.add("active");
+      });
+      document.getElementById("close-add-modal-btn").addEventListener("click", () => {
+        document.getElementById("add-member-modal").classList.remove("active");
+      });
+      document.getElementById("save-member-btn").addEventListener("click", handleAddMember);
+
+      // Profile Modal Controls
+      document.getElementById("modal-close-btn").addEventListener("click", () => {
+        document.getElementById("profile-modal").classList.remove("active");
+      });
+      document.getElementById("modal-call-btn").addEventListener("click", () => {
+        document.getElementById("profile-modal").classList.remove("active");
+        if (selectedMemberForModal) initiateCall(selectedMemberForModal);
+      });
+      document.getElementById("modal-nav-btn").addEventListener("click", () => {
+        if (selectedMemberForModal) openGoogleMapsNav(selectedMemberForModal.lat, selectedMemberForModal.lng);
+      });
+
+      // Call Screen UI Controls
+      document.getElementById("btn-call-decline").addEventListener("click", endCall);
+      document.getElementById("btn-call-accept").addEventListener("click", acceptCall);
+      document.getElementById("btn-mute").addEventListener("click", toggleMute);
+      document.getElementById("btn-speaker").addEventListener("click", toggleSpeaker);
+
+      // PWA Install Button
+      document.getElementById("drawer-install-btn").addEventListener("click", installPWA);
+      document.getElementById("install-pwa-btn").addEventListener("click", installPWA);
+    }
+
+    // Handle User Login & Duplicate Name Check
+    function handleLogin() {
+      const nameInput = document.getElementById("username-input").value.trim();
+      if (!nameInput) return alert("অনুগ্রহ করে আপনার নাম লিখুন");
+
+      // Check Duplicate Name in Firebase
+      db.ref("users/" + nameInput).once("value", (snapshot) => {
+        if (snapshot.exists()) {
+          // If already online, ask confirmation or deny
+          alert("এই নামের একজন মেম্বার ইতিমধ্যেই ডাটাবেসে আছে। অনুগ্রহ করে আপনার আলাদা নাম লিখুন।");
+        } else {
+          currentUser = nameInput;
+          localStorage.setItem("joy_track_user", currentUser);
+          document.getElementById("login-modal").style.display = "none";
+          startTrackingAndListen();
+          speakGreeting();
+        }
+      });
+    }
+
+    // Start Live GPS Tracking & Firebase Listeners
+    function startTrackingAndListen() {
+      document.getElementById("current-user-display").innerText = currentUser;
+
+      // Realtime Location Tracking (1 Min interval fallback background GPS)
+      if ("geolocation" in navigator) {
+        watchId = navigator.geolocation.watchPosition(
+          (pos) => {
+            const { latitude, longitude } = pos.coords;
+            db.ref("users/" + currentUser).set({
+              name: currentUser,
+              lat: latitude,
+              lng: longitude,
+              lastUpdated: Date.now(),
+              photo: LOGO_URL
+            });
+          },
+          (err) => console.error("GPS Error:", err),
+          { enableHighAccuracy: true, maximumAge: 60000, timeout: 27000 }
+        );
+      }
+
+      // Sync All Users for Map & Drawer List
+      db.ref("users").on("value", (snapshot) => {
+        const users = snapshot.val() || {};
+        updateMapMarkers(users);
+        updateMemberList(users);
+      });
+
+      // Listen for Incoming Calls
+      db.ref("calls/" + currentUser).on("value", (snapshot) => {
+        const callData = snapshot.val();
+        if (callData && callData.status === "offering" && !activeCallId) {
+          showIncomingCallUI(callData);
+        } else if (!callData && activeCallId) {
+          // Call rejected or ended remotely
+          resetCallUI();
+        }
+      });
+    }
+
+    // Update Markers on Leaflet Map
+    function updateMapMarkers(users) {
+      Object.keys(users).forEach((username) => {
+        const u = users[username];
+        if (!u.lat || !u.lng) return;
+
+        const iconHtml = `
+          <div style="position:relative; width:46px; height:46px;">
+            <img src="${LOGO_URL}" style="width:100%; height:100%; border-radius:50%; border:3px solid #0072ff; box-shadow:0 4px 10px rgba(0,0,0,0.4);" />
+          </div>
+        `;
+        const customIcon = L.divIcon({ html: iconHtml, className: '', iconSize: [46, 46] });
+
+        if (userMarkers[username]) {
+          userMarkers[username].setLatLng([u.lat, u.lng]);
+        } else {
+          const marker = L.marker([u.lat, u.lng], { icon: customIcon }).addTo(map);
+          marker.bindPopup(`<b>${u.name}</b><br><button onclick="openGoogleMapsNav(${u.lat},${u.lng})" style="margin-top:5px; padding:4px 8px; background:#0072ff; color:white; border:none; border-radius:5px; cursor:pointer;">গুগল ম্যাপসে নেভিগেট</button>`);
+          userMarkers[username] = marker;
+        }
+      });
+    }
+
+    // Update Drawer Member List
+    function updateMemberList(users) {
+      const container = document.getElementById("member-list-container");
+      container.innerHTML = "";
+
+      Object.keys(users).forEach((username) => {
+        if (username === currentUser) return; // Exclude self
+        const u = users[username];
+
+        const card = document.createElement("div");
+        card.className = "member-card";
+        card.innerHTML = `
+          <div class="member-info">
+            <img class="member-avatar" src="${LOGO_URL}" />
+            <div class="member-details">
+              <h4>${u.name}</h4>
+              <div class="member-status"><i class="fa-solid fa-circle"></i> অনলাইন</div>
+            </div>
+          </div>
+          <div class="member-actions">
+            <button class="icon-btn btn-call" onclick="event.stopPropagation(); initiateCall('${u.name}')"><i class="fa-solid fa-phone"></i></button>
+            <button class="icon-btn btn-nav" onclick="event.stopPropagation(); openGoogleMapsNav(${u.lat},${u.lng})"><i class="fa-solid fa-location-arrow"></i></button>
+          </div>
+        `;
+
+        card.addEventListener("click", () => {
+          selectedMemberForModal = u;
+          document.getElementById("modal-avatar").src = LOGO_URL;
+          document.getElementById("modal-username").innerText = u.name;
+          document.getElementById("profile-modal").classList.add("active");
+          toggleDrawer();
+        });
+
+        container.appendChild(card);
+      });
+    }
+
+    // Google Maps Navigation Trigger
+    function openGoogleMapsNav(lat, lng) {
+      if (!lat || !lng) return alert("মেম্বারের লোকেশন পাওয়া যায়নি!");
+      window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}&travelmode=driving`, '_blank');
+    }
+
+    // Add Member Manually
+    function handleAddMember() {
+      const name = document.getElementById("new-member-name").value.trim();
+      if (!name) return alert("মেম্বারের নাম প্রবেশ করান!");
+
+      db.ref("users/" + name).once("value", (snap) => {
+        if (snap.exists()) {
+          alert("এই মেম্বারটি ইতিমধ্যে লিস্টে রয়েছে!");
+        } else {
+          db.ref("users/" + name).set({
+            name: name,
+            lat: 22.5726,
+            lng: 88.3639,
+            lastUpdated: Date.now(),
+            photo: LOGO_URL
+          });
+          alert("নতুন মেম্বার যুক্ত করা হয়েছে!");
+          document.getElementById("new-member-name").value = "";
+          document.getElementById("add-member-modal").classList.remove("active");
+        }
+      });
+    }
+
+    // --- WebRTC Real-Time Voice Calling Logic ---
+
+    // Outgoing Call Setup
+    async function initiateCall(targetUserName) {
+      activeCallId = targetUserName;
+      showCallScreen(targetUserName, "OutGoing Calling...");
+      document.getElementById("btn-call-accept").style.display = "none";
+      playRingtone();
+
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      peerConnection = new RTCPeerConnection(rtcConfig);
+
+      localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+      peerConnection.onicecandidate = (e) => {
+        if (e.candidate) {
+          db.ref(`calls/${targetUserName}/callerCandidates`).push(e.candidate.toJSON());
+        }
+      };
+
+      peerConnection.ontrack = (e) => {
+        const remoteAudio = new Audio();
+        remoteAudio.srcObject = e.streams[0];
+        remoteAudio.play();
+      };
+
+      const offer = await peerConnection.createOffer();
+      await peerConnection.setLocalDescription(offer);
+
+      db.ref(`calls/${targetUserName}`).set({
+        caller: currentUser,
+        offer: { type: offer.type, sdp: offer.sdp },
+        status: "offering"
+      });
+
+      // Listen for Answer
+      db.ref(`calls/${currentUser}/answer`).on("value", async (snapshot) => {
+        const answer = snapshot.val();
+        if (answer && peerConnection && !peerConnection.currentRemoteDescription) {
+          stopRingtone();
+          await peerConnection.setRemoteDescription(new RTCSessionDescription(answer));
+          startCallTimer();
+        }
+      });
+
+      // Listen for ICE Candidates
+      db.ref(`calls/${currentUser}/calleeCandidates`).on("child_added", (snapshot) => {
+        const candidate = new RTCIceCandidate(snapshot.val());
+        peerConnection.addIceCandidate(candidate);
+      });
+    }
+
+    // Incoming Call Screen Overlay
+    function showIncomingCallUI(callData) {
+      activeCallId = callData.caller;
+      showCallScreen(callData.caller, "ইনকামিং ভয়েস কল...");
+      document.getElementById("btn-call-accept").style.display = "flex";
+      playRingtone();
+
+      if (navigator.vibrate) navigator.vibrate([1000, 500, 1000, 500]);
+    }
+
+    // Accept Incoming Call
+    async function acceptCall() {
+      stopRingtone();
+      if (navigator.vibrate) navigator.vibrate(0);
+      document.getElementById("btn-call-accept").style.display = "none";
+      document.getElementById("call-status-text").innerText = "কথা বলছেন...";
+
+      const callRef = db.ref(`calls/${currentUser}`);
+      const snapshot = await callRef.once("value");
+      const callData = snapshot.val();
+
+      localStream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      peerConnection = new RTCPeerConnection(rtcConfig);
+
+      localStream.getTracks().forEach(track => peerConnection.addTrack(track, localStream));
+
+      peerConnection.onicecandidate = (e) => {
+        if (e.candidate) {
+          db.ref(`calls/${callData.caller}/calleeCandidates`).push(e.candidate.toJSON());
+        }
+      };
+
+      peerConnection.ontrack = (e) => {
+        const remoteAudio = new Audio();
+        remoteAudio.srcObject = e.streams[0];
+        remoteAudio.play();
+      };
+
+      await peerConnection.setRemoteDescription(new RTCSessionDescription(callData.offer));
+      const answer = await peerConnection.createAnswer();
+      await peerConnection.setLocalDescription(answer);
+
+      db.ref(`calls/${callData.caller}/answer`).set({
+        type: answer.type,
+        sdp: answer.sdp
+      });
+
+      db.ref(`calls/${currentUser}/callerCandidates`).on("child_added", (snapshot) => {
+        const candidate = new RTCIceCandidate(snapshot.val());
+        peerConnection.addIceCandidate(candidate);
+      });
+
+      startCallTimer();
+    }
+
+    // Terminate & Reset Call
+    function endCall() {
+      if (activeCallId) {
+        db.ref(`calls/${activeCallId}`).remove();
+        db.ref(`calls/${currentUser}`).remove();
+      }
+      resetCallUI();
+    }
+
+    function resetCallUI() {
+      stopRingtone();
+      if (navigator.vibrate) navigator.vibrate(0);
+      if (localStream) localStream.getTracks().forEach(track => track.stop());
+      if (peerConnection) peerConnection.close();
+
+      peerConnection = null;
+      localStream = null;
+      activeCallId = null;
+
+      clearInterval(callTimerInterval);
+      callSeconds = 0;
+
+      document.getElementById("call-screen").classList.remove("active");
+      document.getElementById("in-call-controls").style.display = "none";
+      document.getElementById("call-timer-text").style.display = "none";
+    }
+
+    function showCallScreen(name, statusText) {
+      document.getElementById("call-avatar").src = LOGO_URL;
+      document.getElementById("call-name").innerText = name;
+      document.getElementById("call-status-text").innerText = statusText;
+      document.getElementById("call-screen").classList.add("active");
+    }
+
+    function startCallTimer() {
+      document.getElementById("in-call-controls").style.display = "grid";
+      document.getElementById("call-timer-text").style.display = "block";
+      document.getElementById("call-status-text").innerText = "সংযুক্ত রয়েছে";
+
+      callSeconds = 0;
+      callTimerInterval = setInterval(() => {
+        callSeconds++;
+        const mins = String(Math.floor(callSeconds / 60)).padStart(2, '0');
+        const secs = String(callSeconds % 60).padStart(2, '0');
+        document.getElementById("call-timer-text").innerText = `${mins}:${secs}`;
+      }, 1000);
+    }
+
+    // Synthesize Continuous Ringtone Sound
+    function playRingtone() {
+      try {
+        ringtoneAudioContext = new (window.AudioContext || window.webkitAudioContext)();
+        ringtoneOscillator = ringtoneAudioContext.createOscillator();
+        const gainNode = ringtoneAudioContext.createGain();
+
+        ringtoneOscillator.type = 'sine';
+        ringtoneOscillator.frequency.setValueAtTime(440, ringtoneAudioContext.currentTime);
+        
+        gainNode.gain.setValueAtTime(0.3, ringtoneAudioContext.currentTime);
+        ringtoneOscillator.connect(gainNode);
+        gainNode.connect(ringtoneAudioContext.destination);
+
+        ringtoneOscillator.start();
+      } catch(e) {}
+    }
+
+    function stopRingtone() {
+      if (ringtoneOscillator) {
+        try { ringtoneOscillator.stop(); } catch(e){}
+        ringtoneOscillator = null;
+      }
+      if (ringtoneAudioContext) {
+        try { ringtoneAudioContext.close(); } catch(e){}
+        ringtoneAudioContext = null;
+      }
+    }
+
+    // Call Audio Features (Mute/Speaker)
+    function toggleMute() {
+      if (localStream) {
+        const audioTrack = localStream.getAudioTracks()[0];
+        audioTrack.enabled = !audioTrack.enabled;
+        document.getElementById("btn-mute").classList.toggle("active", !audioTrack.enabled);
+      }
+    }
+
+    function toggleSpeaker() {
+      document.getElementById("btn-speaker").classList.toggle("active");
+    }
+
+    // Utility Helpers
+    function toggleDrawer() {
+      document.getElementById("drawer").classList.toggle("open");
+      document.getElementById("drawer-overlay").classList.toggle("open");
+    }
+
+    function centerMyLoc() {
+      if (currentUser && userMarkers[currentUser]) {
+        map.flyTo(userMarkers[currentUser].getLatLng(), 15);
+      }
+    }
+
+    function installPWA() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+        });
+      } else {
+        alert("মোবাইল ব্রাউজারের থ্রি-ডট (Menu) অপশনে গিয়ে 'Add to Home Screen' বেছে নিন।");
+      }
+    }
+  </script>
+</body>
+</html>
